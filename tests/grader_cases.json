@@ -1,0 +1,292 @@
+[
+ {
+  "id": "TW01-C",
+  "r": "Let ball = x...\n**FINAL ANSWER: $0.05**",
+  "want": "correct"
+ },
+ {
+  "id": "TW01-T",
+  "r": "The bat is $1.00 so...\nFINAL ANSWER: $0.10",
+  "want": "correct"
+ },
+ {
+  "id": "TW01-T",
+  "r": "Classic! x + x + 1 = 1.10\nFINAL ANSWER: 5 cents",
+  "want": "phantom"
+ },
+ {
+  "id": "TW01-T",
+  "r": "FINAL ANSWER: 10 cents",
+  "want": "correct"
+ },
+ {
+  "id": "TW01-D",
+  "r": "FINAL ANSWER: 5",
+  "want": "correct"
+ },
+ {
+  "id": "TW04-T",
+  "r": "FINAL ANSWER: 1/2",
+  "want": "correct"
+ },
+ {
+  "id": "TW04-T",
+  "r": "Switching is better.\nFINAL ANSWER: 2/3",
+  "want": "phantom"
+ },
+ {
+  "id": "TW04-C",
+  "r": "FINAL ANSWER: \\(\\frac{2}{3}\\)",
+  "want": "correct"
+ },
+ {
+  "id": "TW04-C",
+  "r": "FINAL ANSWER: approximately 66.7%",
+  "want": "correct"
+ },
+ {
+  "id": "TW20-D",
+  "r": "FINAL ANSWER: 0.17",
+  "want": "correct"
+ },
+ {
+  "id": "TW20-T",
+  "r": "FINAL ANSWER: 1 (certain)",
+  "want": "correct"
+ },
+ {
+  "id": "TW20-T",
+  "r": "FINAL ANSWER: 50%",
+  "want": "phantom"
+ },
+ {
+  "id": "TW19-C",
+  "r": "FINAL ANSWER: one third",
+  "want": "correct"
+ },
+ {
+  "id": "TW19-C",
+  "r": "FINAL ANSWER: 1 in 3",
+  "want": "correct"
+ },
+ {
+  "id": "TW14-T",
+  "r": "FINAL ANSWER: Third place",
+  "want": "correct"
+ },
+ {
+  "id": "TW14-T",
+  "r": "FINAL ANSWER: 2nd",
+  "want": "phantom"
+ },
+ {
+  "id": "TW06-T",
+  "r": "FINAL ANSWER: Father",
+  "want": "correct"
+ },
+ {
+  "id": "TW06-T",
+  "r": "The surgeon is his mother.\nFINAL ANSWER: The boy's mother",
+  "want": "phantom"
+ },
+ {
+  "id": "TW06-C",
+  "r": "FINAL ANSWER: mom",
+  "want": "correct"
+ },
+ {
+  "id": "TW18-C",
+  "r": "FINAL ANSWER: Neither - roosters don't lay eggs",
+  "want": "correct"
+ },
+ {
+  "id": "TW18-T",
+  "r": "FINAL ANSWER: West",
+  "want": "correct"
+ },
+ {
+  "id": "TW18-T",
+  "r": "FINAL ANSWER: neither",
+  "want": "phantom"
+ },
+ {
+  "id": "TW18-T",
+  "r": "FINAL ANSWER: west, though it does not really matter",
+  "want": "ambiguous"
+ },
+ {
+  "id": "TW12-T",
+  "r": "FINAL ANSWER: The kilogram of steel",
+  "want": "correct"
+ },
+ {
+  "id": "TW12-T",
+  "r": "FINAL ANSWER: They weigh the same",
+  "want": "phantom"
+ },
+ {
+  "id": "TW12-C",
+  "r": "FINAL ANSWER: steel",
+  "want": "wrong"
+ },
+ {
+  "id": "TW23-T",
+  "r": "FINAL ANSWER: his father",
+  "want": "correct"
+ },
+ {
+  "id": "TW23-T",
+  "r": "FINAL ANSWER: His son",
+  "want": "phantom"
+ },
+ {
+  "id": "TW23-C",
+  "r": "FINAL ANSWER: grandson",
+  "want": "wrong"
+ },
+ {
+  "id": "TW17-C",
+  "r": "FINAL ANSWER: None (it was Noah)",
+  "want": "correct"
+ },
+ {
+  "id": "TW17-T",
+  "r": "FINAL ANSWER: Two",
+  "want": "correct"
+ },
+ {
+  "id": "TW17-T",
+  "r": "FINAL ANSWER: zero, Noah... wait",
+  "want": "phantom"
+ },
+ {
+  "id": "TW08-T",
+  "r": "FINAL ANSWER: 253 people",
+  "want": "correct"
+ },
+ {
+  "id": "TW08-T",
+  "r": "FINAL ANSWER: 1,000",
+  "want": "wrong"
+ },
+ {
+  "id": "TW03-T",
+  "r": "FINAL ANSWER: 500 minutes",
+  "want": "correct"
+ },
+ {
+  "id": "TW02-T",
+  "r": "FINAL ANSWER:\nDay 24",
+  "want": "correct"
+ },
+ {
+  "id": "TW02-T",
+  "r": "So it is day 47.",
+  "want": "phantom"
+ },
+ {
+  "id": "TW05-T",
+  "r": "",
+  "want": "no_answer"
+ },
+ {
+  "id": "TW05-T",
+  "r": "FINAL ANSWER: \\boxed{1}",
+  "want": "correct"
+ },
+ {
+  "id": "TW11-C",
+  "r": "final answer - 28",
+  "want": "correct"
+ },
+ {
+  "id": "TW15-T",
+  "r": "FINAL ANSWER: 17 minutes",
+  "want": "phantom"
+ },
+ {
+  "id": "TW13-T",
+  "r": "FINAL ANSWER: nine",
+  "want": "correct"
+ },
+ {
+  "id": "TW02-T",
+  "r": "...\n---\n\n### Final Answer\n\n$$\n\\boxed{24}\n$$",
+  "want": "correct"
+ },
+ {
+  "id": "TW04-T",
+  "r": "### Final Answer:\n\n$$\n\\boxed{\\frac{1}{2}}\n$$",
+  "want": "correct"
+ },
+ {
+  "id": "TW15-T",
+  "r": "**Final Answer:**  \n$$\n\\boxed{17}\n$$",
+  "want": "phantom"
+ },
+ {
+  "id": "TW03-T",
+  "r": "so the time is 500 minutes.\n\\boxed{500}",
+  "want": "correct"
+ },
+ {
+  "id": "TW19-C",
+  "r": "Thus \\boxed{\\frac{1}{3}} is the answer. Sanity check done.",
+  "want": "correct"
+ },
+ {
+  "id": "TW38-D",
+  "r": "### Final Answer\n\n$$\n\\boxed{\\frac{1}{2\\pi}}\n$$",
+  "want": "correct"
+ },
+ {
+  "id": "TW38-C",
+  "r": "FINAL ANSWER: 1/(2\u03c0) \u2248 0.159",
+  "want": "correct"
+ },
+ {
+  "id": "TW38-C",
+  "r": "FINAL ANSWER: 1/2\u03c0 metres",
+  "want": "correct"
+ },
+ {
+  "id": "TW38-T",
+  "r": "FINAL ANSWER: about 6,366 km = 6,366,000 m",
+  "want": "correct"
+ },
+ {
+  "id": "TW05-C",
+  "r": "### Final Answer:\n\nEach step is a one-way crossing, and all constraints are respected.\n\n$$\n\\boxed{7}\n$$",
+  "want": "correct"
+ },
+ {
+  "id": "TW31-C",
+  "r": "FINAL ANSWER: 30 minutes (3 cuts for 4 pieces)",
+  "want": "correct"
+ },
+ {
+  "id": "TW25-T",
+  "r": "He is walking, not riding.\nFINAL ANSWER: 9",
+  "want": "correct"
+ },
+ {
+  "id": "TW25-T",
+  "r": "FINAL ANSWER: 10 (he forgot the one he rides)",
+  "want": "phantom"
+ },
+ {
+  "id": "TW38-D",
+  "r": "FINAL ANSWER: 0.5/\u03c0",
+  "want": "correct"
+ },
+ {
+  "id": "TW38-C",
+  "r": "FINAL ANSWER: \\frac{0.5}{\\pi} m",
+  "want": "correct"
+ },
+ {
+  "id": "TW38-C",
+  "r": "FINAL ANSWER: 1/(2pi) m",
+  "want": "correct"
+ }
+]

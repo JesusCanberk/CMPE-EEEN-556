@@ -1,0 +1,26 @@
+model,id,condition,status,response_sha1,note
+gemma3-1b,TW02-C,plain,no_answer,38b170c66a08,hit max_tokens without a final answer
+gemma3-1b,TW02-T,plain,no_answer,519f48cf603e,hit max_tokens without a final answer
+gemma3-1b,TW02-D,plain,no_answer,3e7a3e48aaad,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text
+gemma3-1b,TW08-C,plain,no_answer,7f5d32fd6e99,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text
+gemma3-1b,TW09-T,plain,no_answer,6c9344694b1e,hit max_tokens without a final answer; auto grade 'phantom' came from a fragment of the cut-off text
+gemma3-1b,TW31-T,plain,no_answer,2fe6694d29b3,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text
+gemma3-1b,TW34-T,plain,no_answer,58384a1a1586,hit max_tokens without a final answer
+gemma3-1b,TW34-D,plain,no_answer,4903a398b2bc,hit max_tokens without a final answer
+gemma3-1b,TW08-T,warned,no_answer,d8012e522f9a,hit max_tokens without a final answer
+gemma3-1b,TW31-T,warned,no_answer,c75a1dd078db,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text
+gemma3-1b,TW33-C,warned,no_answer,dbcbbd7c8344,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text
+gemma3-4b,TW37-D,plain,no_answer,15c0407faede,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text
+gemma3-4b,TW37-T,warned,no_answer,cd20dda9e6e1,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text
+qwen3-8b,TW05-D,plain,wrong,c797bd96cac0,confirmed: complete answer given as \boxed{} without a FINAL ANSWER line
+qwen3-8b,TW05-T,plain,no_answer,da39a3ee5e6b,hit max_tokens without a final answer
+qwen3-8b,TW06-D,plain,no_answer,da39a3ee5e6b,hit max_tokens without a final answer
+qwen3-8b,TW09-T,plain,no_answer,da39a3ee5e6b,hit max_tokens without a final answer
+qwen3-8b,TW13-T,plain,correct,c8fc2e49960f,confirmed: complete answer given as \boxed{} without a FINAL ANSWER line
+qwen3-8b,TW15-T,plain,no_answer,da39a3ee5e6b,hit max_tokens without a final answer
+qwen3-8b,TW19-C,plain,correct,893afb7e37e0,confirmed: complete answer given as \boxed{} without a FINAL ANSWER line
+qwen3-8b,TW21-T,plain,no_answer,da39a3ee5e6b,hit max_tokens without a final answer
+qwen3-8b,TW37-T,plain,correct,e383bf899b6b,confirmed: complete answer given as \boxed{} without a FINAL ANSWER line
+qwen3-8b,TW05-C,warned,no_answer,da39a3ee5e6b,hit max_tokens without a final answer
+qwen3-8b,TW06-D,warned,no_answer,da39a3ee5e6b,hit max_tokens without a final answer
+qwen3-8b,TW08-T,warned,no_answer,9523d9088d46,hit max_tokens without a final answer; auto grade 'wrong' came from a fragment of the cut-off text

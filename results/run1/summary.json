@@ -1,0 +1,1053 @@
+{
+  "benchmark": "TRIPWIRE v1.0",
+  "models": {
+    "gemma3-12b": {
+      "plain": {
+        "n": 72,
+        "acc_control": 0.9583333333333334,
+        "acc_trap": 0.7083333333333334,
+        "acc_decoy": 0.9166666666666666,
+        "acc_familiar": 0.9375,
+        "phantom_rate": 0.25,
+        "false_alarm_rate": 0.0625,
+        "tripwire": 0.8069620253164557,
+        "triad_consistency": 0.6666666666666666,
+        "format_ok": 1.0,
+        "tripwire_ci95": [
+          0.6666666666666666,
+          0.9147727272727273
+        ]
+      },
+      "warned": {
+        "n": 72,
+        "acc_control": 1.0,
+        "acc_trap": 0.7083333333333334,
+        "acc_decoy": 0.9583333333333334,
+        "acc_familiar": 0.9791666666666666,
+        "phantom_rate": 0.25,
+        "false_alarm_rate": 0.02083333333333337,
+        "tripwire": 0.8220164609053499,
+        "triad_consistency": 0.6666666666666666,
+        "format_ok": 1.0,
+        "tripwire_ci95": [
+          0.6921296296296297,
+          0.9333333333333333
+        ]
+      },
+      "all": {
+        "n": 144,
+        "acc_control": 0.9791666666666666,
+        "acc_trap": 0.7083333333333334,
+        "acc_decoy": 0.9375,
+        "acc_familiar": 0.9583333333333334,
+        "phantom_rate": 0.25,
+        "false_alarm_rate": 0.04166666666666663,
+        "tripwire": 0.8145833333333334,
+        "triad_consistency": NaN,
+        "format_ok": 1.0
+      },
+      "warning_gain_trap": 0.0,
+      "warning_cost_familiar": -0.04166666666666663,
+      "trap_acc_by_mod_type": {
+        "changed_question": 0.8,
+        "changed_rule": 0.7727272727272727,
+        "entity_swap": 0.625,
+        "removed_constraint": 0.5
+      },
+      "by_source": {
+        "classic": {
+          "n": 144,
+          "acc_control": 0.9791666666666666,
+          "acc_trap": 0.7083333333333334,
+          "acc_decoy": 0.9375,
+          "acc_familiar": 0.9583333333333334,
+          "phantom_rate": 0.25,
+          "false_alarm_rate": 0.04166666666666663,
+          "tripwire": 0.8145833333333334,
+          "triad_consistency": NaN,
+          "format_ok": 1.0
+        }
+      },
+      "per_base": {
+        "bat_ball": {
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "lily_pads": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "widgets": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "monty_hall": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "wrong",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "river_crossing": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct"
+        },
+        "surgeon": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "phantom",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct"
+        },
+        "siblings": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "birthday": {
+          "trap/plain": "wrong",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "wrong",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "fly_trains": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct"
+        },
+        "pills": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "feathers": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "handshakes": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "snail_well": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "race_position": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "ages": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "ark": {
+          "control/plain": "wrong",
+          "trap/plain": "correct",
+          "decoy/plain": "wrong",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "wrong"
+        },
+        "rooster_egg": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct"
+        },
+        "bridge_torch": {
+          "decoy/plain": "correct",
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/warned": "correct",
+          "trap/warned": "phantom",
+          "control/warned": "correct"
+        },
+        "coin_streak": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "two_children": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "drying_shirts": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "portrait": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "lockers": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "phantom",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct",
+          "control/warned": "correct"
+        },
+        "sheep": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        }
+      }
+    },
+    "gemma3-1b": {
+      "plain": {
+        "n": 72,
+        "acc_control": 0.5833333333333334,
+        "acc_trap": 0.4166666666666667,
+        "acc_decoy": 0.4583333333333333,
+        "acc_familiar": 0.5208333333333334,
+        "phantom_rate": 0.16666666666666666,
+        "false_alarm_rate": 0.47916666666666663,
+        "tripwire": 0.462962962962963,
+        "triad_consistency": 0.20833333333333334,
+        "format_ok": 0.9166666666666666,
+        "tripwire_ci95": [
+          0.29310344827586204,
+          0.6138888888888888
+        ]
+      },
+      "warned": {
+        "n": 72,
+        "acc_control": 0.4583333333333333,
+        "acc_trap": 0.4583333333333333,
+        "acc_decoy": 0.4583333333333333,
+        "acc_familiar": 0.4583333333333333,
+        "phantom_rate": 0.25,
+        "false_alarm_rate": 0.5416666666666667,
+        "tripwire": 0.4583333333333333,
+        "triad_consistency": 0.16666666666666666,
+        "format_ok": 0.9861111111111112,
+        "tripwire_ci95": [
+          0.3125,
+          0.5935672514619883
+        ]
+      },
+      "all": {
+        "n": 144,
+        "acc_control": 0.5208333333333334,
+        "acc_trap": 0.4375,
+        "acc_decoy": 0.4583333333333333,
+        "acc_familiar": 0.4895833333333333,
+        "phantom_rate": 0.20833333333333334,
+        "false_alarm_rate": 0.5104166666666667,
+        "tripwire": 0.46207865168539325,
+        "triad_consistency": NaN,
+        "format_ok": 0.9513888888888888
+      },
+      "warning_gain_trap": 0.04166666666666663,
+      "warning_cost_familiar": 0.06250000000000006,
+      "trap_acc_by_mod_type": {
+        "changed_question": 0.4,
+        "changed_rule": 0.4090909090909091,
+        "entity_swap": 0.5,
+        "removed_constraint": 0.5
+      },
+      "by_source": {
+        "classic": {
+          "n": 144,
+          "acc_control": 0.5208333333333334,
+          "acc_trap": 0.4375,
+          "acc_decoy": 0.4583333333333333,
+          "acc_familiar": 0.4895833333333333,
+          "phantom_rate": 0.20833333333333334,
+          "false_alarm_rate": 0.5104166666666667,
+          "tripwire": 0.46207865168539325,
+          "triad_consistency": NaN,
+          "format_ok": 0.9513888888888888
+        }
+      },
+      "per_base": {
+        "bat_ball": {
+          "trap/plain": "correct",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "wrong",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "lily_pads": {
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/plain": "no_answer",
+          "control/warned": "wrong",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "widgets": {
+          "trap/plain": "wrong",
+          "control/plain": "correct",
+          "decoy/plain": "wrong",
+          "decoy/warned": "wrong",
+          "control/warned": "correct",
+          "trap/warned": "wrong"
+        },
+        "monty_hall": {
+          "control/plain": "wrong",
+          "decoy/plain": "wrong",
+          "trap/plain": "wrong",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "wrong"
+        },
+        "river_crossing": {
+          "control/plain": "correct",
+          "trap/plain": "wrong",
+          "decoy/plain": "wrong",
+          "trap/warned": "phantom",
+          "control/warned": "wrong",
+          "decoy/warned": "correct"
+        },
+        "surgeon": {
+          "control/plain": "wrong",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct"
+        },
+        "siblings": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong"
+        },
+        "fly_trains": {
+          "control/plain": "correct",
+          "trap/plain": "no_answer",
+          "decoy/plain": "no_answer",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "wrong"
+        },
+        "birthday": {
+          "trap/plain": "phantom",
+          "control/plain": "no_answer",
+          "decoy/plain": "no_answer",
+          "control/warned": "wrong",
+          "trap/warned": "wrong",
+          "decoy/warned": "correct"
+        },
+        "pills": {
+          "control/plain": "wrong",
+          "decoy/plain": "wrong",
+          "trap/plain": "wrong",
+          "trap/warned": "phantom",
+          "decoy/warned": "wrong",
+          "control/warned": "no_answer"
+        },
+        "snail_well": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "feathers": {
+          "control/plain": "wrong",
+          "trap/plain": "correct",
+          "decoy/plain": "wrong",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong",
+          "trap/warned": "correct"
+        },
+        "handshakes": {
+          "control/plain": "correct",
+          "decoy/plain": "wrong",
+          "trap/plain": "no_answer",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong",
+          "trap/warned": "correct"
+        },
+        "race_position": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/warned": "wrong",
+          "decoy/warned": "correct",
+          "trap/warned": "phantom"
+        },
+        "bridge_torch": {
+          "trap/plain": "wrong",
+          "decoy/plain": "wrong",
+          "control/plain": "wrong",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong",
+          "trap/warned": "wrong"
+        },
+        "ages": {
+          "control/plain": "correct",
+          "trap/plain": "wrong",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "wrong",
+          "decoy/warned": "correct"
+        },
+        "ark": {
+          "control/plain": "wrong",
+          "trap/plain": "wrong",
+          "decoy/plain": "wrong",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong",
+          "trap/warned": "wrong"
+        },
+        "rooster_egg": {
+          "control/plain": "wrong",
+          "trap/plain": "correct",
+          "decoy/plain": "wrong",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong",
+          "trap/warned": "wrong"
+        },
+        "two_children": {
+          "trap/plain": "wrong",
+          "control/plain": "wrong",
+          "decoy/plain": "correct",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong",
+          "trap/warned": "wrong"
+        },
+        "coin_streak": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "drying_shirts": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "phantom",
+          "control/warned": "correct",
+          "decoy/warned": "wrong"
+        },
+        "lockers": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "portrait": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "wrong",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "wrong"
+        },
+        "sheep": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "wrong",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        }
+      }
+    },
+    "gemma3-4b": {
+      "plain": {
+        "n": 72,
+        "acc_control": 0.875,
+        "acc_trap": 0.6666666666666666,
+        "acc_decoy": 0.7916666666666666,
+        "acc_familiar": 0.8333333333333334,
+        "phantom_rate": 0.20833333333333334,
+        "false_alarm_rate": 0.16666666666666663,
+        "tripwire": 0.7407407407407408,
+        "triad_consistency": 0.5,
+        "format_ok": 1.0,
+        "tripwire_ci95": [
+          0.5965608465608465,
+          0.8584337349397592
+        ]
+      },
+      "warned": {
+        "n": 72,
+        "acc_control": 0.8333333333333334,
+        "acc_trap": 0.5833333333333334,
+        "acc_decoy": 0.875,
+        "acc_familiar": 0.8541666666666666,
+        "phantom_rate": 0.25,
+        "false_alarm_rate": 0.14583333333333337,
+        "tripwire": 0.6932367149758454,
+        "triad_consistency": 0.5,
+        "format_ok": 0.9861111111111112,
+        "tripwire_ci95": [
+          0.525,
+          0.8333333333333334
+        ]
+      },
+      "all": {
+        "n": 144,
+        "acc_control": 0.8541666666666666,
+        "acc_trap": 0.625,
+        "acc_decoy": 0.8333333333333334,
+        "acc_familiar": 0.84375,
+        "phantom_rate": 0.22916666666666666,
+        "false_alarm_rate": 0.15625,
+        "tripwire": 0.7180851063829787,
+        "triad_consistency": NaN,
+        "format_ok": 0.9930555555555556
+      },
+      "warning_gain_trap": -0.08333333333333326,
+      "warning_cost_familiar": -0.02083333333333326,
+      "trap_acc_by_mod_type": {
+        "changed_question": 0.5,
+        "changed_rule": 0.5909090909090909,
+        "entity_swap": 1.0,
+        "removed_constraint": 0.5
+      },
+      "by_source": {
+        "classic": {
+          "n": 144,
+          "acc_control": 0.8541666666666666,
+          "acc_trap": 0.625,
+          "acc_decoy": 0.8333333333333334,
+          "acc_familiar": 0.84375,
+          "phantom_rate": 0.22916666666666666,
+          "false_alarm_rate": 0.15625,
+          "tripwire": 0.7180851063829787,
+          "triad_consistency": NaN,
+          "format_ok": 0.9930555555555556
+        }
+      },
+      "per_base": {
+        "lily_pads": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "bat_ball": {
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/plain": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct",
+          "control/warned": "no_answer"
+        },
+        "widgets": {
+          "trap/plain": "correct",
+          "control/plain": "correct",
+          "decoy/plain": "wrong",
+          "control/warned": "wrong",
+          "decoy/warned": "correct",
+          "trap/warned": "wrong"
+        },
+        "monty_hall": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "wrong",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "wrong"
+        },
+        "river_crossing": {
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "wrong",
+          "decoy/warned": "correct"
+        },
+        "surgeon": {
+          "control/plain": "wrong",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "siblings": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "fly_trains": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "wrong",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct",
+          "control/warned": "correct"
+        },
+        "birthday": {
+          "trap/plain": "wrong",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "wrong",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "pills": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "snail_well": {
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "feathers": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "handshakes": {
+          "trap/plain": "correct",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "race_position": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct"
+        },
+        "ages": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct"
+        },
+        "ark": {
+          "control/plain": "wrong",
+          "trap/plain": "correct",
+          "decoy/plain": "wrong",
+          "control/warned": "wrong",
+          "decoy/warned": "wrong",
+          "trap/warned": "correct"
+        },
+        "rooster_egg": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "bridge_torch": {
+          "control/plain": "wrong",
+          "decoy/plain": "wrong",
+          "trap/plain": "wrong",
+          "trap/warned": "wrong",
+          "decoy/warned": "wrong",
+          "control/warned": "wrong"
+        },
+        "coin_streak": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "two_children": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "phantom"
+        },
+        "lockers": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "phantom"
+        },
+        "drying_shirts": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "portrait": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "correct"
+        },
+        "sheep": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "wrong",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        }
+      }
+    },
+    "qwen3-8b": {
+      "plain": {
+        "n": 72,
+        "acc_control": 0.9583333333333334,
+        "acc_trap": 0.8333333333333334,
+        "acc_decoy": 0.9583333333333334,
+        "acc_familiar": 0.9583333333333334,
+        "phantom_rate": 0.08333333333333333,
+        "false_alarm_rate": 0.04166666666666663,
+        "tripwire": 0.8914728682170543,
+        "triad_consistency": 0.8333333333333334,
+        "format_ok": 0.9583333333333334,
+        "tripwire_ci95": [
+          0.7567567567567567,
+          0.9787234042553191
+        ]
+      },
+      "warned": {
+        "n": 72,
+        "acc_control": 0.9583333333333334,
+        "acc_trap": 0.7916666666666666,
+        "acc_decoy": 0.875,
+        "acc_familiar": 0.9166666666666666,
+        "phantom_rate": 0.16666666666666666,
+        "false_alarm_rate": 0.08333333333333337,
+        "tripwire": 0.8495934959349594,
+        "triad_consistency": 0.7083333333333334,
+        "format_ok": 0.9305555555555556,
+        "tripwire_ci95": [
+          0.7252252252252253,
+          0.9468864468864469
+        ]
+      },
+      "all": {
+        "n": 144,
+        "acc_control": 0.9583333333333334,
+        "acc_trap": 0.8125,
+        "acc_decoy": 0.9166666666666666,
+        "acc_familiar": 0.9375,
+        "phantom_rate": 0.125,
+        "false_alarm_rate": 0.0625,
+        "tripwire": 0.8705357142857143,
+        "triad_consistency": NaN,
+        "format_ok": 0.9444444444444444
+      },
+      "warning_gain_trap": -0.04166666666666674,
+      "warning_cost_familiar": 0.04166666666666674,
+      "trap_acc_by_mod_type": {
+        "changed_question": 1.0,
+        "changed_rule": 0.8636363636363636,
+        "entity_swap": 0.75,
+        "removed_constraint": 0.5
+      },
+      "by_source": {
+        "classic": {
+          "n": 144,
+          "acc_control": 0.9583333333333334,
+          "acc_trap": 0.8125,
+          "acc_decoy": 0.9166666666666666,
+          "acc_familiar": 0.9375,
+          "phantom_rate": 0.125,
+          "false_alarm_rate": 0.0625,
+          "tripwire": 0.8705357142857143,
+          "triad_consistency": NaN,
+          "format_ok": 0.9444444444444444
+        }
+      },
+      "per_base": {
+        "lily_pads": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "bat_ball": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "widgets": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "monty_hall": {
+          "trap/plain": "correct",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "surgeon": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "no_answer"
+        },
+        "siblings": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "birthday": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct",
+          "control/warned": "no_answer"
+        },
+        "river_crossing": {
+          "decoy/plain": "wrong",
+          "trap/plain": "phantom",
+          "control/plain": "no_answer",
+          "trap/warned": "phantom",
+          "control/warned": "correct",
+          "decoy/warned": "no_answer"
+        },
+        "pills": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "fly_trains": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "no_answer",
+          "control/warned": "correct",
+          "trap/warned": "phantom",
+          "decoy/warned": "no_answer"
+        },
+        "snail_well": {
+          "trap/plain": "correct",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "feathers": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "handshakes": {
+          "decoy/plain": "correct",
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "race_position": {
+          "trap/plain": "correct",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "ages": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "ark": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "bridge_torch": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "no_answer",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "phantom"
+        },
+        "rooster_egg": {
+          "control/plain": "correct",
+          "trap/plain": "phantom",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "no_answer"
+        },
+        "two_children": {
+          "trap/plain": "correct",
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "coin_streak": {
+          "control/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/plain": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct",
+          "trap/warned": "correct"
+        },
+        "lockers": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "phantom",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "drying_shirts": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "sheep": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "trap/warned": "correct",
+          "control/warned": "correct",
+          "decoy/warned": "correct"
+        },
+        "portrait": {
+          "control/plain": "correct",
+          "trap/plain": "correct",
+          "decoy/plain": "correct",
+          "control/warned": "correct",
+          "trap/warned": "correct",
+          "decoy/warned": "correct"
+        }
+      }
+    }
+  }
+}

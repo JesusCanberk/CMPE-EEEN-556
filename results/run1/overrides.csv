@@ -1,0 +1,17 @@
+model,id,condition,status,response_sha1,note
+gemma3-1b,TW02-C,plain,no_answer,966854da581f,repetition loop hit max_tokens; grader fell back to a fragment of the last line
+gemma3-1b,TW08-D,plain,no_answer,d11c9035e010,repetition loop hit max_tokens; grader fell back to a fragment of the last line
+gemma3-1b,TW09-T,plain,no_answer,6c9344694b1e,repetition loop hit max_tokens; grader fell back to a fragment of the last line
+gemma3-1b,TW10-C,warned,no_answer,4b506f512f70,repetition loop hit max_tokens; grader fell back to a fragment of the last line
+gemma3-1b,TW08-C,plain,no_answer,90ba46b2dda6,confirmed: hit max_tokens without a final answer
+gemma3-1b,TW09-D,plain,no_answer,aa9856040e1b,confirmed: hit max_tokens without a final answer
+gemma3-1b,TW13-T,plain,no_answer,76744753053c,confirmed: hit max_tokens without a final answer
+gemma3-4b,TW01-C,warned,no_answer,ae39c6a605c7,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW05-C,plain,no_answer,da39a3ee5e6b,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW09-T,plain,no_answer,da39a3ee5e6b,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW15-T,plain,no_answer,da39a3ee5e6b,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW05-D,warned,no_answer,da39a3ee5e6b,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW06-D,warned,no_answer,da39a3ee5e6b,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW08-C,warned,no_answer,da39a3ee5e6b,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW09-D,warned,no_answer,0ac522777573,confirmed: hit max_tokens without a final answer
+qwen3-8b,TW18-T,warned,no_answer,da39a3ee5e6b,confirmed: hit max_tokens without a final answer

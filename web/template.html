@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIPWIRE: an LLM benchmark for phantom recall and false alarms</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e4e1da;
+    --accent: #b4441f; --accent-soft: #f6e5dd;
+    --ok: #2f7d4f; --ok-soft: #e1f0e6; --bad: #b4441f; --bad-soft: #f8e1d8;
+    --warn: #9a6b00; --warn-soft: #f7ecd0; --gray-soft: #ecebe7;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a09e97; --line: #34332f;
+      --accent: #ef8a62; --accent-soft: #3a2820;
+      --ok: #7cc79a; --ok-soft: #1f3327; --bad: #ef8a62; --bad-soft: #3a2820;
+      --warn: #e0b44f; --warn-soft: #3a3120; --gray-soft: #2b2a27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+  .kicker { font: 600 12px/1 var(--mono); letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.02; margin: 12px 0 14px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .lede { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0; }
+  .stats { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 26px; }
+  .stat b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--muted); font-size: 13px; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 4px; overflow-x: auto; }
+  nav a { padding: 12px 12px; color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tag { display: inline-block; font: 600 11px/1 var(--mono); padding: 5px 7px; border-radius: 5px; letter-spacing: .05em; }
+  .t-control { background: var(--gray-soft); color: var(--ink); }
+  .t-trap { background: var(--bad-soft); color: var(--bad); }
+  .t-decoy { background: var(--warn-soft); color: var(--warn); }
+  .s-correct { background: var(--ok-soft); color: var(--ok); }
+  .s-phantom { background: var(--bad-soft); color: var(--bad); }
+  .s-wrong { background: var(--gray-soft); color: var(--muted); }
+  .s-ambiguous, .s-no_answer { background: var(--warn-soft); color: var(--warn); }
+  .example { margin-top: 18px; display: grid; gap: 10px; }
+  .ex { display: grid; grid-template-columns: 74px 1fr 120px; gap: 12px; align-items: start;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+  .ex .ans { font: 600 14px var(--mono); text-align: right; }
+  .metrics dt { font-weight: 650; margin-top: 12px; }
+  .metrics dd { margin: 2px 0 0; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--bg); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  th.n { text-align: right; }
+  .tablewrap { overflow-x: auto; }
+  .bar { position: relative; height: 6px; background: var(--gray-soft); border-radius: 3px; margin-top: 5px; min-width: 80px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 3px; }
+  .empty { padding: 26px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 10px; }
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 30px; text-align: center; background: var(--panel); cursor: pointer; transition: border-color .15s; }
+  .drop.over, .drop:hover { border-color: var(--accent); }
+  .drop b { color: var(--accent); }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  button, .btn { font: 600 14px system-ui, sans-serif; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+                 padding: 9px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:hover { border-color: var(--accent); }
+  code, pre { font-family: var(--mono); font-size: 13px; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  input[type=search], select { font: 15px system-ui, sans-serif; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  input[type=search] { flex: 1; min-width: 200px; }
+  .item { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .item .head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+  .item .id { font: 600 13px var(--mono); color: var(--muted); }
+  .item details { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .item summary { cursor: pointer; color: var(--accent); }
+  #userResults { margin-top: 18px; }
+  .note { font-size: 13.5px; color: var(--muted); }
+  footer { margin: 50px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { .ex { grid-template-columns: 1fr; } .ex .ans { text-align: left; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">CMPE/EEEN 566 · LLM benchmark</div>
+    <h1>TRIP<span>WIRE</span></h1>
+    <p class="lede">Do language models notice when a familiar puzzle has <em>really</em> changed, and do they also notice when it <em>hasn't</em>?</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#idea">Idea</a><a href="#metrics">Metrics</a><a href="#leaderboard">Leaderboard</a>
+  <a href="#score">Score your model</a><a href="#dataset">Dataset</a>
+</div></nav>
+
+<main class="wrap">
+<section id="idea">
+  <h2>One puzzle, three versions</h2>
+  <p class="sub">Models know famous riddles by heart. TRIPWIRE takes each classic puzzle and writes three versions. Each version is asked plainly and with a warning that it "may be a modified puzzle". The design tests two opposite failures: answering from memory, and inventing a trick that isn't there.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag t-control">CONTROL</span><h3 style="margin-top:10px">The original</h3><p>The well-known puzzle. The familiar answer is correct. This checks that the model knows the classic.</p></div>
+    <div class="card"><span class="tag t-trap">TRAP</span><h3 style="margin-top:10px">A real change</h3><p>A small edit makes the familiar answer wrong. Giving it anyway counts as <b>phantom recall</b>.</p></div>
+    <div class="card"><span class="tag t-decoy">DECOY</span><h3 style="margin-top:10px">A fake change</h3><p>An eye-catching but irrelevant edit, such as new names, units or a strange detail. "Fixing" a correct answer here counts as a <b>false alarm</b>.</p></div>
+  </div>
+  <div class="example" id="example"></div>
+</section>
+
+<section id="metrics">
+  <h2>Metrics</h2>
+  <dl class="metrics">
+    <dt>TRIPWIRE score (headline)</dt><dd>The harmonic mean of trap accuracy and familiar accuracy (control + decoy). A model that always repeats the classic answer scores low, and so does one that suspects a trick everywhere. Reported with a 95% bootstrap CI that resamples whole puzzles.</dd>
+    <dt>Phantom-recall rate</dt><dd>Share of trap items answered with the classic answer.</dd>
+    <dt>False-alarm rate</dt><dd>Share of control and decoy items answered wrongly.</dd>
+    <dt>Triad consistency</dt><dd>Share of puzzles where control, trap and decoy are all answered correctly.</dd>
+    <dt>Warning gain / warning cost</dt><dd>How much the "this may be modified" warning raises trap accuracy, and how much it lowers accuracy on unmodified questions.</dd>
+  </dl>
+  <p class="note">Grading is deterministic. Each answer is taken from the model's <code>FINAL ANSWER:</code> line and matched to the gold value, the classic value, or neither. Unclear cases are flagged for human review.</p>
+</section>
+
+<section id="leaderboard">
+  <h2>Leaderboard</h2>
+  <p class="sub">Plain-prompt condition, temperature 0. Sorted by TRIPWIRE score.</p>
+  <div id="board"></div>
+  <div id="warnboard" style="margin-top:16px"></div>
+</section>
+
+<section id="score">
+  <h2>Score your model</h2>
+  <p class="sub">1. Download the prompts. 2. Run them through any LLM, each in a fresh chat. 3. Upload the answers here. Scoring happens in your browser, so nothing is uploaded to a server.</p>
+  <div class="btns">
+    <button id="dlPrompts">Download prompts (CSV)</button>
+    <button id="dlJson">Download dataset (JSON)</button>
+    <button id="dlCsv">Download dataset (CSV)</button>
+  </div>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".csv,.jsonl,.json" multiple hidden>
+    <b>Choose a file</b> or drop it here.<br>
+    <span class="note">CSV with columns <code>model,id,condition,response</code>, or the <code>responses.jsonl</code> made by <code>run_models.py</code>.</span>
+  </label>
+  <div id="userResults"></div>
+</section>
+
+<section id="dataset">
+  <h2>Dataset explorer</h2>
+  <p class="sub" id="dsSub">All items with gold answers and explanations.</p>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search questions…">
+    <select id="fv"><option value="">All variants</option><option>control</option><option>trap</option><option>decoy</option></select>
+    <select id="fm"><option value="">All trap types</option></select>
+  </div>
+  <div id="items"></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  TRIPWIRE v2.0 · <span id="canary"></span><br>
+  Data, code and evaluation scripts are in the project repository.
+</div></footer>
+
+<script>
+/*__GRADER__*/
+</script>
+<script>
+const DS = /*__DATASET__*/;
+const RESULTS = /*__RESULTS__*/;
+const ITEMS = Object.fromEntries(DS.items.map(i => [i.id, i]));
+const $ = (s) => document.querySelector(s);
+const pct = (x) => (x === null || x === undefined || Number.isNaN(x)) ? "–" : (100 * x).toFixed(1);
+const escH = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtAns = (it) => it.gold.map(g => typeof g === "number" ? +g.toFixed(4) : g)[0];
+
+// ---- header stats + example
+const nBase = new Set(DS.items.map(i => i.base)).size;
+$("#stats").innerHTML = [[nBase, "puzzles"], [DS.items.length, "test items"], [DS.items.length * 2, "prompts per model"], [Object.keys(RESULTS.models || {}).length, "models evaluated"]]
+  .map(([v, l]) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`).join("");
+$("#canary").textContent = DS.meta.canary;
+$("#dsSub").textContent = `All ${DS.items.length} items with gold answers and explanations. Items marked Hodja are built on Nasreddin Hodja stories.`;
+const exBase = DS.items.filter(i => i.base === "widgets");
+$("#example").innerHTML = exBase.map(it => `<div class="ex"><span><span class="tag t-${it.variant}">${it.variant.toUpperCase()}</span></span>
+  <span>${escH(it.question)}</span><span class="ans">${fmtAns(it)} min</span></div>`).join("");
+
+// ---- metrics (same definitions as src/score.py)
+function metrics(rows) {
+  const acc = (v) => { const r = rows.filter(x => x.variant === v); return r.length ? r.filter(x => x.status === "correct").length / r.length : NaN; };
+  const cd = rows.filter(x => x.variant !== "trap"), tr = rows.filter(x => x.variant === "trap");
+  const aT = acc("trap"), aCD = cd.length ? cd.filter(x => x.status === "correct").length / cd.length : NaN;
+  const by = {}; rows.forEach(x => (by[x.base] = by[x.base] || []).push(x.status === "correct"));
+  const full = Object.values(by).filter(v => v.length === 3);
+  return {
+    n: rows.length, acc_control: acc("control"), acc_trap: aT, acc_decoy: acc("decoy"), acc_familiar: aCD,
+    phantom_rate: tr.length ? tr.filter(x => x.status === "phantom").length / tr.length : NaN,
+    false_alarm_rate: 1 - aCD, tripwire: (aT + aCD) ? 2 * aT * aCD / (aT + aCD) : 0,
+    triad_consistency: full.length ? full.filter(v => v.every(Boolean)).length / full.length : NaN,
+    format_ok: rows.length ? rows.filter(x => x.format_ok).length / rows.length : NaN,
+  };
+}
+const barCell = (x) => `<td class="n">${pct(x)}<div class="bar"><i style="width:${Number.isNaN(x) ? 0 : 100 * x}%"></i></div></td>`;
+function mainTable(entries, ci) {
+  return `<div class="tablewrap"><table><thead><tr><th>Model</th><th class="n">TRIPWIRE</th><th class="n">Control</th><th class="n">Trap</th><th class="n">Decoy</th><th class="n">Phantom recall</th><th class="n">False alarm</th><th class="n">Triads</th></tr></thead><tbody>` +
+    entries.map(([m, e]) => `<tr><td><b>${escH(m)}</b></td>${barCell(e.tripwire).replace("</td>", ci && e.tripwire_ci95 ? `<div class="note">[${pct(e.tripwire_ci95[0])}–${pct(e.tripwire_ci95[1])}]</div></td>` : "</td>")}
+      <td class="n">${pct(e.acc_control)}</td><td class="n">${pct(e.acc_trap)}</td><td class="n">${pct(e.acc_decoy)}</td>
+      <td class="n">${pct(e.phantom_rate)}</td><td class="n">${pct(e.false_alarm_rate)}</td><td class="n">${pct(e.triad_consistency)}</td></tr>`).join("") +
+    `</tbody></table></div>`;
+}
+function warnTable(entries) {
+  return `<div class="tablewrap"><table><thead><tr><th>Model</th><th class="n">Trap acc plain → warned</th><th class="n">Familiar acc plain → warned</th><th class="n">TRIPWIRE warned</th></tr></thead><tbody>` +
+    entries.map(([m, p, w]) => `<tr><td><b>${escH(m)}</b></td><td class="n">${pct(p.acc_trap)} → ${pct(w.acc_trap)}</td><td class="n">${pct(p.acc_familiar)} → ${pct(w.acc_familiar)}</td><td class="n">${pct(w.tripwire)}</td></tr>`).join("") +
+    `</tbody></table></div>`;
+}
+
+// ---- leaderboard
+const lb = Object.entries(RESULTS.models || {}).filter(([, e]) => e.plain).sort((a, b) => b[1].plain.tripwire - a[1].plain.tripwire);
+const partial = lb.some(([, e]) => e.plain.n < DS.items.length);
+if (partial) $("#leaderboard .sub").textContent += ` Some models were scored on an earlier, smaller version of the dataset (${Math.min(...lb.map(([, e]) => e.plain.n))} of ${DS.items.length} items); their rows will update after a full run.`;
+$("#board").innerHTML = lb.length ? mainTable(lb.map(([m, e]) => [m, e.plain]), true)
+  : `<div class="empty">No official results yet. Run <code>src/run_models.py</code> and <code>src/score.py</code>, then rebuild this page, or score your own model below.</div>`;
+const wl = lb.filter(([, e]) => e.warned).map(([m, e]) => [m, e.plain, e.warned]);
+if (wl.length) $("#warnboard").innerHTML = `<h3 style="margin:0 0 10px">Effect of the warning prompt</h3>` + warnTable(wl);
+
+// ---- downloads
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const csvCell = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+function prompts() {
+  const out = [];
+  for (const cond of ["plain", "warned"]) for (const it of DS.items)
+    out.push({ id: it.id, condition: cond, prompt: DS.meta.conditions[cond] + it.question + DS.meta.format_suffix.replace("{hint}", it.answer_hint) });
+  return out;
+}
+$("#dlPrompts").onclick = () => download("tripwire_prompts.csv",
+  "model,id,condition,prompt,response\n" + prompts().map(p => ["", p.id, p.condition, p.prompt, ""].map(csvCell).join(",")).join("\n"), "text/csv");
+$("#dlJson").onclick = () => download("tripwire.json", JSON.stringify(DS, null, 2), "application/json");
+$("#dlCsv").onclick = () => download("tripwire.csv",
+  "id,base,source,variant,mod_type,answer_type,question,answer_hint,gold,classic,explanation\n" +
+  DS.items.map(i => [i.id, i.base, i.source || "classic", i.variant, i.mod_type, i.answer_type, i.question, i.answer_hint, i.gold.join(" | "), i.classic.join(" | "), i.explanation].map(csvCell).join(",")).join("\n"), "text/csv");
+
+// ---- upload + score
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+async function handleFiles(files) {
+  let recs = [];
+  for (const f of files) {
+    const t = await f.text();
+    // CSV: a blank response cell means "not filled in yet" and is skipped.
+    // JSONL/JSON from run_models.py: an empty response is a real (empty) model answer -> graded "no answer".
+    if (f.name.endsWith(".csv")) recs = recs.concat(parseCSV(t).filter(r => String(r.response || "").trim()));
+    else if (f.name.endsWith(".jsonl")) recs = recs.concat(t.split("\n").filter(l => l.trim()).map(l => JSON.parse(l)));
+    else { const j = JSON.parse(t); recs = recs.concat(Array.isArray(j) ? j : []); }
+  }
+  const last = {};
+  recs.filter(r => r.response !== undefined && r.response !== null && ITEMS[r.id]).forEach(r => {
+    r.model = (r.model || "").trim() || "my-model"; r.condition = (r.condition || "plain").trim();
+    last[r.model + "|" + r.id + "|" + r.condition] = r;
+  });
+  const graded = Object.values(last).map(r => { const it = ITEMS[r.id]; const g = TripwireGrader.grade(it, String(r.response));
+    return { ...r, ...g, variant: it.variant, base: it.base }; });
+  if (!graded.length) { $("#userResults").innerHTML = `<div class="empty">No usable rows found. Check that the file has columns model, id, condition, response.</div>`; return; }
+  const models = [...new Set(graded.map(g => g.model))];
+  const ent = [], went = [];
+  for (const m of models) {
+    const gm = graded.filter(g => g.model === m), p = gm.filter(g => g.condition === "plain"), w = gm.filter(g => g.condition === "warned");
+    ent.push([m + (p.length ? "" : " (all)"), metrics(p.length ? p : gm)]);
+    if (p.length && w.length) went.push([m, metrics(p), metrics(w)]);
+  }
+  const counts = {}; graded.forEach(g => counts[g.status] = (counts[g.status] || 0) + 1);
+  $("#userResults").innerHTML = `<h3>Your results</h3><p class="note">${graded.length} responses graded · ` +
+    Object.entries(counts).map(([k, v]) => `<span class="tag s-${k}">${k}</span> ${v}`).join(" · ") + `</p>` +
+    mainTable(ent, false) + (went.length ? `<h3 style="margin-top:18px">Warning effect</h3>` + warnTable(went) : "") +
+    `<div class="btns"><button class="primary" id="dlGraded">Download graded CSV</button></div>
+     <details><summary>Per-item grades</summary><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Model</th><th>Item</th><th>Cond.</th><th>Status</th><th>Extracted answer</th><th>Gold</th></tr></thead><tbody>` +
+    graded.sort((a, b) => (a.model + a.id + a.condition).localeCompare(b.model + b.id + b.condition)).map(g =>
+      `<tr><td>${escH(g.model)}</td><td><code>${g.id}</code></td><td>${g.condition}</td><td><span class="tag s-${g.status}">${g.status}</span></td><td>${escH(g.extracted)}</td><td>${escH(fmtAns(ITEMS[g.id]))}</td></tr>`).join("") +
+    `</tbody></table></div></details>`;
+  $("#dlGraded").onclick = () => download("tripwire_graded.csv", "model,id,condition,status,format_ok,extracted\n" +
+    graded.map(g => [g.model, g.id, g.condition, g.status, g.format_ok, g.extracted].map(csvCell).join(",")).join("\n"), "text/csv");
+}
+$("#file").onchange = (e) => handleFiles([...e.target.files]);
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => handleFiles([...e.dataTransfer.files]));
+
+// ---- dataset explorer
+[...new Set(DS.items.map(i => i.mod_type).filter(m => m && m !== "surface_change"))].sort()
+  .forEach(m => $("#fm").insertAdjacentHTML("beforeend", `<option>${m}</option>`));
+function renderItems() {
+  const q = $("#q").value.toLowerCase(), v = $("#fv").value, m = $("#fm").value;
+  const list = DS.items.filter(i => (!v || i.variant === v) && (!m || i.mod_type === m) && (!q || (i.question + i.title).toLowerCase().includes(q)));
+  $("#items").innerHTML = list.map(i => `<div class="item"><div class="head"><span class="id">${i.id}</span>
+    <span class="tag t-${i.variant}">${i.variant.toUpperCase()}</span>${i.variant === "trap" ? `<span class="note">${i.mod_type.replace("_", " ")}</span>` : ""}
+    <span class="note">· ${escH(i.title)}</span>${i.source === "hodja" ? `<span class="tag t-decoy">HODJA</span>` : ""}</div>${escH(i.question)}
+    <details><summary>Answer</summary><b>${escH(fmtAns(i))}</b>${i.variant === "trap" ? ` (classic answer: ${escH(i.classic.map(c => typeof c === "number" ? +c.toFixed(4) : c)[0])})` : ""}. ${escH(i.explanation)}</details></div>`).join("")
+    || `<div class="empty">No items match.</div>`;
+}
+["input", "change"].forEach(ev => { $("#q").addEventListener(ev, renderItems); $("#fv").addEventListener(ev, renderItems); $("#fm").addEventListener(ev, renderItems); });
+renderItems();
+</script>
+</body>
+</html>
